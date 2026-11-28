@@ -1,0 +1,56 @@
+@model MessageCreateDto
+@{
+    ViewData["Title"] = "İletişim";
+    var about = ViewBag.About as AboutDto ?? new AboutDto();
+}
+
+<div class="page-header py-5">
+    <div class="container"><h1 class="fw-bold mb-0">İletişim</h1></div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-4">
+            <h2 class="section-title">Bana Ulaşın</h2>
+            <p class="text-muted">Proje teklifleri, sorular veya sadece merhaba demek için formu kullanabilirsiniz.</p>
+            <ul class="list-unstyled">
+                @if (!string.IsNullOrWhiteSpace(about.Email)) { <li class="mb-2"><i class="bi bi-envelope me-2"></i>@about.Email</li> }
+                @if (!string.IsNullOrWhiteSpace(about.Phone)) { <li class="mb-2"><i class="bi bi-telephone me-2"></i>@about.Phone</li> }
+                @if (!string.IsNullOrWhiteSpace(about.Location)) { <li class="mb-2"><i class="bi bi-geo-alt me-2"></i>@about.Location</li> }
+            </ul>
+        </div>
+        <div class="col-lg-8">
+            <partial name="_Alerts" />
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <form asp-action="Contact" method="post" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Name" class="form-label">Adınız</label>
+                                <input asp-for="Name" class="form-control" />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label">E-posta</label>
+                                <input asp-for="Email" type="email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Subject" class="form-label">Konu</label>
+                                <input asp-for="Subject" class="form-control" />
+                                <span asp-validation-for="Subject" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Content" class="form-label">Mesajınız</label>
+                                <textarea asp-for="Content" rows="6" class="form-control"></textarea>
+                                <span asp-validation-for="Content" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-4"><i class="bi bi-send"></i> Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

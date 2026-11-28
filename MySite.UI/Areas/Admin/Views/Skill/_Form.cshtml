@@ -1,0 +1,15 @@
+@model SkillCreateDto
+<div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+<div class="mb-3">
+    <label asp-for="Name" class="form-label">Yetenek Adı *</label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger small"></span>
+</div>
+<div class="mb-4">
+    <label asp-for="Level" class="form-label">Seviye (0-100): <strong id="levelValue">@Model.Level</strong></label>
+    <input asp-for="Level" type="range" min="0" max="100" step="5" class="form-range"
+           oninput="document.getElementById('levelValue').textContent = this.value" />
+    <span asp-validation-for="Level" class="text-danger small"></span>
+</div>
+<button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Kaydet</button>
+<a class="btn btn-light" asp-action="Index">İptal</a>

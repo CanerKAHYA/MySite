@@ -1,0 +1,59 @@
+@inject IMessageService MessageService
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string c) => string.Equals(controller, c, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+    var unread = MessageService.GetUnreadCount();
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Yönetim Paneli</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="d-flex">
+        <aside class="admin-sidebar p-3 d-flex flex-column flex-shrink-0">
+            <a class="text-white text-decoration-none fs-5 fw-bold mb-4 d-block" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                <i class="bi bi-speedometer2"></i> MySite Admin
+            </a>
+            <nav class="nav flex-column">
+                <a class="nav-link @Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-house me-2"></i>Panel</a>
+                <a class="nav-link @Active("About")" asp-area="Admin" asp-controller="About" asp-action="Index"><i class="bi bi-person me-2"></i>Hakkımda</a>
+                <a class="nav-link @Active("Category")" asp-area="Admin" asp-controller="Category" asp-action="Index"><i class="bi bi-tags me-2"></i>Kategoriler</a>
+                <a class="nav-link @Active("Project")" asp-area="Admin" asp-controller="Project" asp-action="Index"><i class="bi bi-kanban me-2"></i>Projeler</a>
+                <a class="nav-link @Active("Skill")" asp-area="Admin" asp-controller="Skill" asp-action="Index"><i class="bi bi-bar-chart me-2"></i>Yetenekler</a>
+                <a class="nav-link @Active("Experience")" asp-area="Admin" asp-controller="Experience" asp-action="Index"><i class="bi bi-briefcase me-2"></i>Deneyimler</a>
+                <a class="nav-link @Active("Message")" asp-area="Admin" asp-controller="Message" asp-action="Index">
+                    <i class="bi bi-envelope me-2"></i>Mesajlar
+                    @if (unread > 0) { <span class="badge text-bg-danger ms-1">@unread</span> }
+                </a>
+            </nav>
+            <div class="mt-auto pt-4 border-top border-secondary">
+                <div class="text-secondary small mb-2"><i class="bi bi-person-circle"></i> @User.Identity?.Name</div>
+                <a class="nav-link px-0 text-secondary small" asp-area="Admin" asp-controller="Dashboard" asp-action="ChangePassword"><i class="bi bi-key me-1"></i>Şifre Değiştir</a>
+                <a class="nav-link px-0 text-secondary small" asp-area="" asp-controller="Home" asp-action="Index" target="_blank"><i class="bi bi-box-arrow-up-right me-1"></i>Siteyi Gör</a>
+                <form asp-area="Admin" asp-controller="Auth" asp-action="Logout" method="post" class="mt-2">
+                    <button type="submit" class="btn btn-sm btn-outline-light w-100"><i class="bi bi-box-arrow-right"></i> Çıkış</button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="admin-content flex-grow-1 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 fw-bold mb-0">@ViewData["Title"]</h1>
+                @RenderSection("Actions", required: false)
+            </div>
+            <partial name="_Alerts" />
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

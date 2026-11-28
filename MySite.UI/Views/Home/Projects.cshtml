@@ -1,0 +1,32 @@
+@model ProjectsViewModel
+@{
+    ViewData["Title"] = "Projeler";
+}
+
+<div class="page-header py-5">
+    <div class="container"><h1 class="fw-bold mb-0">Projeler</h1></div>
+</div>
+
+<div class="container py-5">
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a class="btn btn-sm @(Model.SelectedCategoryId is null ? "btn-primary" : "btn-outline-primary")" asp-action="Projects">Tümü</a>
+        @foreach (var c in Model.Categories)
+        {
+            <a class="btn btn-sm @(Model.SelectedCategoryId == c.Id ? "btn-primary" : "btn-outline-primary")"
+               asp-action="Projects" asp-route-categoryId="@c.Id">@c.Name <span class="badge text-bg-light">@c.ProjectCount</span></a>
+        }
+    </div>
+
+    @if (!Model.Projects.Any())
+    {
+        <p class="text-muted">Bu kategoride proje bulunamadı.</p>
+    }
+    <div class="row g-4">
+        @foreach (var project in Model.Projects)
+        {
+            <div class="col-md-6 col-lg-4">
+                <partial name="_ProjectCard" model="project" />
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,70 @@
+﻿@model HomeIndexViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<section class="hero py-5">
+    <div class="container py-lg-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <p class="text-uppercase text-primary fw-semibold mb-2">Merhaba, ben</p>
+                <h1 class="display-4 fw-bold">@Model.About.FullName</h1>
+                <h2 class="h4 text-muted mb-4">@Model.About.Title</h2>
+                <p class="lead">@(Model.About.Description.Length > 260 ? Model.About.Description[..260] + "…" : Model.About.Description)</p>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <a class="btn btn-primary btn-lg" asp-action="Projects"><i class="bi bi-grid"></i> Projelerim</a>
+                    <a class="btn btn-outline-primary btn-lg" asp-action="Contact"><i class="bi bi-envelope"></i> İletişime Geç</a>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                @if (!string.IsNullOrWhiteSpace(Model.About.ImageUrl))
+                {
+                    <img src="@Model.About.ImageUrl" alt="@Model.About.FullName" class="hero-img" />
+                }
+                else
+                {
+                    <div class="hero-avatar">@(string.IsNullOrEmpty(Model.About.FullName) ? "?" : Model.About.FullName[..1])</div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+        <h2 class="section-title mb-0">Son Projeler</h2>
+        <a asp-action="Projects">Tümünü gör <i class="bi bi-arrow-right"></i></a>
+    </div>
+    @if (!Model.Projects.Any())
+    {
+        <p class="text-muted">Henüz proje eklenmemiş.</p>
+    }
+    <div class="row g-4">
+        @foreach (var project in Model.Projects)
+        {
+            <div class="col-md-6 col-lg-4">
+                <partial name="_ProjectCard" model="project" />
+            </div>
+        }
+    </div>
+</section>
+
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <h2 class="section-title mb-0">Yetenekler</h2>
+            <a asp-action="Skills">Tümünü gör <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-4">
+            @foreach (var skill in Model.Skills)
+            {
+                <div class="col-md-6">
+                    <div class="d-flex justify-content-between mb-1"><span class="fw-semibold">@skill.Name</span><span>%@skill.Level</span></div>
+                    <div class="progress" role="progressbar" aria-valuenow="@skill.Level" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar" style="width:@(skill.Level)%"></div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,58 @@
+@model AboutPageViewModel
+@{
+    ViewData["Title"] = "Hakkımda";
+    var a = Model.About;
+}
+
+<div class="page-header py-5">
+    <div class="container"><h1 class="fw-bold mb-0">Hakkımda</h1></div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-4 text-center">
+            @if (!string.IsNullOrWhiteSpace(a.ImageUrl))
+            {
+                <img src="@a.ImageUrl" alt="@a.FullName" class="hero-img mb-3" />
+            }
+            else
+            {
+                <div class="hero-avatar mx-auto mb-3">@(string.IsNullOrEmpty(a.FullName) ? "?" : a.FullName[..1])</div>
+            }
+            <h3 class="fw-bold">@a.FullName</h3>
+            <p class="text-muted">@a.Title</p>
+            <ul class="list-unstyled text-start d-inline-block">
+                @if (!string.IsNullOrWhiteSpace(a.Email)) { <li class="mb-2"><i class="bi bi-envelope me-2"></i><a href="mailto:@a.Email">@a.Email</a></li> }
+                @if (!string.IsNullOrWhiteSpace(a.Phone)) { <li class="mb-2"><i class="bi bi-telephone me-2"></i>@a.Phone</li> }
+                @if (!string.IsNullOrWhiteSpace(a.Location)) { <li class="mb-2"><i class="bi bi-geo-alt me-2"></i>@a.Location</li> }
+            </ul>
+            <div class="d-flex justify-content-center gap-2">
+                @if (!string.IsNullOrWhiteSpace(a.GithubUrl)) { <a class="btn btn-outline-dark" href="@a.GithubUrl" target="_blank" rel="noopener"><i class="bi bi-github"></i></a> }
+                @if (!string.IsNullOrWhiteSpace(a.LinkedinUrl)) { <a class="btn btn-outline-primary" href="@a.LinkedinUrl" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a> }
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <h2 class="section-title">Ben Kimim?</h2>
+            <p class="lead" style="white-space:pre-line">@a.Description</p>
+
+            <h2 class="section-title mt-5">Deneyim &amp; Eğitim</h2>
+            @if (!Model.Experiences.Any())
+            {
+                <p class="text-muted">Henüz deneyim eklenmemiş.</p>
+            }
+            <div class="timeline">
+                @foreach (var e in Model.Experiences)
+                {
+                    <div class="timeline-item">
+                        <span class="badge text-bg-light border mb-1">
+                            @e.StartDate.ToString("MMM yyyy") – @(e.EndDate?.ToString("MMM yyyy") ?? "Devam ediyor")
+                        </span>
+                        <h5 class="mb-0">@e.Position</h5>
+                        <div class="text-primary mb-1">@e.Company</div>
+                        @if (!string.IsNullOrWhiteSpace(e.Description)) { <p class="text-muted mb-0">@e.Description</p> }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
