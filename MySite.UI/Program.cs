@@ -75,9 +75,20 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-// ---- Temel HTTP güvenlik başlıkları ----
+// ---- Temel HTTP güvenlik başlıkları + hassas dosyalara erişim engeli ----
 app.Use(async (context, next) =>
 {
+    var path = context.Request.Path.Value ?? string.Empty;
+    if (path.EndsWith(".json", StringComparison.OrdinalIgnoreCase) ||
+        path.EndsWith(".config", StringComparison.OrdinalIgnoreCase) ||
+        path.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) ||
+        path.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase) ||
+        path.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+
     context.Response.Headers["X-Content-Type-Options"] = "nosniff";
     context.Response.Headers["X-Frame-Options"] = "DENY";
     context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
