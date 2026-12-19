@@ -1,0 +1,12 @@
+@model SkillUpdateDto
+@{
+    ViewData["Title"] = "Yetenek Düzenle";
+}
+<div class="card shadow-sm border-0" style="max-width:600px">
+    <div class="card-body p-4">
+        <form asp-action="Edit" method="post" novalidate>
+            <input type="hidden" asp-for="Id" />
+            <partial name="_Form" model="Model" />
+        </form>
+    </div>
+</div>

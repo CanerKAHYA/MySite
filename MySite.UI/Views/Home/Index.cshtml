@@ -1,0 +1,127 @@
+@model HomeIndexViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var fanProjects = Model.Projects.Take(4).ToList();
+}
+
+<section class="spencer-hero">
+    <div class="hero-top-meta">
+        @if (!string.IsNullOrWhiteSpace(Model.About.Location))
+        {
+            <span class="micro-label">@Model.About.Location</span>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.About.Email))
+        {
+            <a class="mono-meta" href="mailto:@Model.About.Email">@Model.About.Email</a>
+        }
+    </div>
+
+    <div class="hero-center-stage">
+        <h1 class="hero-giant-name">@Model.About.FullName</h1>
+
+        @if (fanProjects.Any())
+        {
+            <div class="hero-fan-deck" aria-label="Öne çıkan proje kartları">
+                @foreach (var p in fanProjects)
+                {
+                    <a class="hero-fan-card" asp-controller="Home" asp-action="ProjectDetail" asp-route-id="@p.Id">
+                        @if (!string.IsNullOrWhiteSpace(p.ImageUrl))
+                        {
+                            <img src="@p.ImageUrl" alt="@p.Title" loading="eager" />
+                        }
+                        <span class="hero-fan-card-cat">@p.CategoryName</span>
+                        <span class="hero-fan-card-label">@p.Title</span>
+                    </a>
+                }
+            </div>
+        }
+
+        <p class="hero-sub-title">@Model.About.Title</p>
+    </div>
+
+    <div class="hero-bottom-strip">
+        <span class="micro-label">UZMANLIK &amp; TEKNOLOJİLER</span>
+        @if (Model.Skills.Any())
+        {
+            <div class="hero-skills-line">
+                @string.Join(" · ", Model.Skills.Select(s => s.Name))
+            </div>
+        }
+    </div>
+</section>
+
+<section class="curved-carousel-section" data-reveal>
+    <div class="section-head-centered px-3">
+        <h2>ÖNE ÇIKAN PROJELER</h2>
+        <p>Seçili güncel çalışmalar</p>
+    </div>
+
+    @if (!Model.Projects.Any())
+    {
+        <p class="text-center text-muted-custom">Henüz proje eklenmemiş.</p>
+    }
+    else
+    {
+        <div class="curved-carousel-wrap">
+            <div class="curved-carousel-track" id="featuredCarouselTrack">
+                @foreach (var project in Model.Projects)
+                {
+                    var shortTag = project.Title.Length >= 2 ? project.Title[..2] : project.Title;
+                    <div class="curved-slide">
+                        <a class="curved-slide-card" asp-controller="Home" asp-action="ProjectDetail" asp-route-id="@project.Id" title="@project.Title">
+                            @if (!string.IsNullOrWhiteSpace(project.ImageUrl))
+                            {
+                                <img src="@project.ImageUrl" alt="@project.Title" loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="curved-slide-poster" aria-hidden="true">@shortTag</div>
+                            }
+                        </a>
+                        <a class="curved-slide-pill" asp-controller="Home" asp-action="ProjectDetail" asp-route-id="@project.Id">
+                            @project.Title
+                        </a>
+                    </div>
+                }
+            </div>
+
+            <div class="carousel-controls">
+                <button type="button" class="carousel-nav-btn" id="carouselPrev" aria-label="Önceki proje">
+                    <i class="bi bi-arrow-left"></i>
+                </button>
+                <a class="pill-btn pill-btn-sm" asp-action="Projects">Tüm Projeler</a>
+                <button type="button" class="carousel-nav-btn" id="carouselNext" aria-label="Sonraki proje">
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    }
+</section>
+
+<section class="gallery-section" data-reveal>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <span class="micro-label d-block mb-1">TEKNİK YETKİNLİK</span>
+            <h2 class="display-type mb-0" style="font-size: clamp(2.2rem, 5vw, 3.8rem);">YETENEKLER</h2>
+        </div>
+        <a class="pill-btn pill-btn-sm" asp-action="Skills">
+            <span>Tümünü Gör</span>
+            <i class="bi bi-arrow-up-right"></i>
+        </a>
+    </div>
+
+    <div class="editorial-index">
+        @for (var i = 0; i < Model.Skills.Count; i++)
+        {
+            var skill = Model.Skills[i];
+            <div class="editorial-row">
+                <span class="mono-meta">@((i + 1).ToString("00"))</span>
+                <span class="editorial-row-title">@skill.Name</span>
+                <div class="skill-meter-track editorial-row-hide-sm">
+                    <div class="skill-meter-fill" style="width:@(skill.Level)%"></div>
+                </div>
+                <span class="mono-meta fw-semibold">%@skill.Level</span>
+            </div>
+        }
+    </div>
+</section>

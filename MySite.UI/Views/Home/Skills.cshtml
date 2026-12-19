@@ -1,0 +1,58 @@
+@model List<SkillListDto>
+@{
+    ViewData["Title"] = "Yetenekler";
+    var avg = Model.Any() ? (int)Math.Round(Model.Average(s => s.Level)) : 0;
+}
+
+<section class="editorial-page-head">
+    <span class="micro-label">ARAÇ KUTUSU &amp; YETKİNLİK</span>
+    <h1>YETENEKLER</h1>
+    <p>Aktif olarak kullandığım teknolojiler, diller ve yetkinlik düzeylerim.</p>
+</section>
+
+<section class="gallery-section pt-2">
+    @if (!Model.Any())
+    {
+        <div class="editorial-card text-center py-5">
+            <p class="text-muted-custom mb-0">Henüz yetenek eklenmemiş.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-3 mb-5">
+            <div class="col-6 col-md-4">
+                <div class="editorial-card text-center py-4">
+                    <div class="display-type" style="font-size: 3.2rem;">@Model.Count.ToString("00")</div>
+                    <div class="micro-label mt-1">TOPLAM YETENEK</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="editorial-card text-center py-4">
+                    <div class="display-type" style="font-size: 3.2rem;">%@avg</div>
+                    <div class="micro-label mt-1">ORTALAMA YETKİNLİK</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="editorial-card text-center py-4">
+                    <div class="display-type" style="font-size: 3.2rem;">@Model.OrderByDescending(s => s.Level).First().Name</div>
+                    <div class="micro-label mt-1">EN GÜÇLÜ ALAN</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="editorial-index" data-reveal>
+            @for (var i = 0; i < Model.Count; i++)
+            {
+                var skill = Model[i];
+                <div class="editorial-row">
+                    <span class="mono-meta">@((i + 1).ToString("00"))</span>
+                    <span class="editorial-row-title">@skill.Name</span>
+                    <div class="skill-meter-track editorial-row-hide-sm">
+                        <div class="skill-meter-fill" style="width:@(skill.Level)%"></div>
+                    </div>
+                    <span class="mono-meta fw-semibold">%@skill.Level</span>
+                </div>
+            }
+        </div>
+    }
+</section>

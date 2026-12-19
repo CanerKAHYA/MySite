@@ -1,0 +1,119 @@
+@model AboutPageViewModel
+@{
+    ViewData["Title"] = "Hakkımda";
+    var a = Model.About;
+}
+
+<section class="editorial-page-head">
+    <span class="micro-label">KİMİM BEN?</span>
+    <h1>@a.FullName</h1>
+    <p class="serif-type fs-3 fst-italic" style="color: var(--ink-muted);">@a.Title</p>
+</section>
+
+<section class="gallery-section pt-2">
+    <div class="row g-5 align-items-start">
+        <div class="col-lg-4 text-center text-lg-start">
+            <div class="editorial-card text-center">
+                <div class="mb-4">
+                    @if (!string.IsNullOrWhiteSpace(a.ImageUrl))
+                    {
+                        <img src="@a.ImageUrl" alt="@a.FullName" class="portrait-frame" />
+                    }
+                    else
+                    {
+                        <div class="portrait-monogram">@(string.IsNullOrEmpty(a.FullName) ? "?" : a.FullName[..1])</div>
+                    }
+                </div>
+
+                <div class="display-type fs-2 mb-1">@a.FullName</div>
+                <div class="micro-label mb-4">@a.Title</div>
+
+                <div class="text-start d-flex flex-column gap-2 mb-4 pt-3" style="border-top: 1px solid var(--border);">
+                    @if (!string.IsNullOrWhiteSpace(a.Location))
+                    {
+                        <div class="d-flex align-items-center gap-2 small">
+                            <i class="bi bi-geo-alt text-muted-custom"></i>
+                            <span>@a.Location</span>
+                        </div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(a.Email))
+                    {
+                        <div class="d-flex align-items-center gap-2 small">
+                            <i class="bi bi-envelope text-muted-custom"></i>
+                            <a href="mailto:@a.Email">@a.Email</a>
+                        </div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(a.Phone))
+                    {
+                        <div class="d-flex align-items-center gap-2 small">
+                            <i class="bi bi-telephone text-muted-custom"></i>
+                            <span>@a.Phone</span>
+                        </div>
+                    }
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    @if (!string.IsNullOrWhiteSpace(a.GithubUrl))
+                    {
+                        <a class="pill-btn pill-btn-sm" href="@a.GithubUrl" target="_blank" rel="noopener">
+                            <i class="bi bi-github"></i><span>GitHub</span>
+                        </a>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(a.LinkedinUrl))
+                    {
+                        <a class="pill-btn pill-btn-sm" href="@a.LinkedinUrl" target="_blank" rel="noopener">
+                            <i class="bi bi-linkedin"></i><span>LinkedIn</span>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="editorial-card mb-5" data-reveal>
+                <span class="micro-label d-block mb-3">HİKÂYEM</span>
+                <p class="serif-type fs-4 mb-0" style="white-space:pre-line; line-height: 1.65; color: var(--ink);">@a.Description</p>
+            </div>
+
+            <div data-reveal>
+                <div class="d-flex justify-content-between align-items-end mb-3">
+                    <div>
+                        <span class="micro-label d-block mb-1">YOLCULUK</span>
+                        <h2 class="display-type mb-0" style="font-size: clamp(2rem, 4.5vw, 3.2rem);">DENEYİM &amp; EĞİTİM</h2>
+                    </div>
+                    <span class="mono-meta">@Model.Experiences.Count kayıt</span>
+                </div>
+
+                @if (!Model.Experiences.Any())
+                {
+                    <p class="text-muted-custom">Henüz deneyim eklenmemiş.</p>
+                }
+                else
+                {
+                    <div class="editorial-index">
+                        @foreach (var e in Model.Experiences)
+                        {
+                            <div class="py-4" style="border-bottom: 1px solid var(--border);">
+                                <div class="row g-3 align-items-baseline">
+                                    <div class="col-md-4">
+                                        <span class="mono-meta">
+                                            @e.StartDate.ToString("MMM yyyy") — @(e.EndDate?.ToString("MMM yyyy") ?? "GÜNÜMÜZ")
+                                        </span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="display-type fs-3 mb-1">@e.Position</div>
+                                        <div class="micro-label mb-2" style="color: var(--ink);">@e.Company</div>
+                                        @if (!string.IsNullOrWhiteSpace(e.Description))
+                                        {
+                                            <p class="text-muted-custom mb-0" style="line-height: 1.6;">@e.Description</p>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

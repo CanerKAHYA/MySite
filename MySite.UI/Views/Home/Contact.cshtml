@@ -1,0 +1,86 @@
+@model MessageCreateDto
+@{
+    ViewData["Title"] = "İletişim";
+    var about = ViewBag.About as AboutDto ?? new AboutDto();
+}
+
+<section class="editorial-page-head">
+    <span class="micro-label">MERHABA DE</span>
+    <h1>KONUŞALIM</h1>
+    <p>Proje teklifleri, iş birlikleri veya herhangi bir soru için formu doldurabilirsiniz.</p>
+</section>
+
+<section class="gallery-section pt-2">
+    <div class="row g-5 align-items-start">
+        <div class="col-lg-4">
+            <div class="editorial-card">
+                <span class="micro-label d-block mb-3">DOĞRUDAN ULAŞIM</span>
+                <div class="display-type fs-2 mb-3">BİRLİKTE ÜRETELİM</div>
+                <p class="text-muted-custom small mb-4" style="line-height: 1.6;">
+                    Mesajınız doğrudan yönetim paneline düşer ve en kısa sürede geri dönüş yaparım.
+                </p>
+
+                <div class="d-flex flex-column gap-3 pt-3" style="border-top: 1px solid var(--border);">
+                    @if (!string.IsNullOrWhiteSpace(about.Email))
+                    {
+                        <div>
+                            <div class="micro-label mb-1">E-POSTA</div>
+                            <a class="fw-semibold" href="mailto:@about.Email">@about.Email</a>
+                        </div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(about.Phone))
+                    {
+                        <div>
+                            <div class="micro-label mb-1">TELEFON</div>
+                            <span class="fw-semibold">@about.Phone</span>
+                        </div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(about.Location))
+                    {
+                        <div>
+                            <div class="micro-label mb-1">KONUM</div>
+                            <span class="fw-semibold">@about.Location</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <partial name="_Alerts" />
+            <div class="editorial-card">
+                <form asp-action="Contact" method="post" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label asp-for="Name" class="form-label">Adınız</label>
+                            <input asp-for="Name" class="form-control" placeholder="Ad Soyad" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label">E-posta</label>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="ornek@mail.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Subject" class="form-label">Konu</label>
+                            <input asp-for="Subject" class="form-control" placeholder="Proje teklifi, danışmanlık..." />
+                            <span asp-validation-for="Subject" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Content" class="form-label">Mesajınız</label>
+                            <textarea asp-for="Content" rows="6" class="form-control" placeholder="Detaylardan bahsedebilirsiniz..."></textarea>
+                            <span asp-validation-for="Content" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <div class="mt-4 d-flex justify-content-end">
+                        <button type="submit" class="pill-btn pill-btn-primary">
+                            <span>Mesajı Gönder</span>
+                            <i class="bi bi-send"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

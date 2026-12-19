@@ -1,0 +1,6 @@
+@* Silme butonu: GET ile değil, AntiForgery korumalı POST formu ile silinir. *@
+@model int
+<form asp-action="Delete" asp-route-id="@Model" method="post" class="d-inline"
+      onsubmit="return confirm('Bu kaydı silmek istediğinize emin misiniz?');">
+    <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil"><i class="bi bi-trash"></i></button>
+</form>

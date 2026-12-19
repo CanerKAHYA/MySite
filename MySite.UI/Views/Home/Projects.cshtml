@@ -1,0 +1,69 @@
+@model ProjectsViewModel
+@{
+    ViewData["Title"] = "Projeler";
+}
+
+<section class="editorial-page-head">
+    <span class="micro-label">ARŞİV &amp; VİTRİN</span>
+    <h1>PROJELER</h1>
+    <p>Geliştirdiğim seçili çalışmalar. Kategoriye göre filtreleyebilir, galeri veya editoryal liste görünümüne geçebilirsiniz.</p>
+</section>
+
+<section class="gallery-section pt-0">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+        <div class="d-flex flex-wrap gap-2">
+            <a class="pill-btn pill-btn-sm @(Model.SelectedCategoryId is null ? "pill-btn-primary" : "")" asp-action="Projects">
+                Tümü
+            </a>
+            @foreach (var c in Model.Categories)
+            {
+                <a class="pill-btn pill-btn-sm @(Model.SelectedCategoryId == c.Id ? "pill-btn-primary" : "")"
+                   asp-action="Projects" asp-route-categoryId="@c.Id">
+                    <span>@c.Name</span>
+                    <span class="mono-meta" style="color:inherit;opacity:.75;">(@c.ProjectCount)</span>
+                </a>
+            }
+        </div>
+
+        <div class="view-switcher" role="group" aria-label="Görünüm seçici">
+            <button type="button" class="view-switcher-btn active" data-view-mode="gallery">
+                <i class="bi bi-grid-fill me-1"></i>Galeri
+            </button>
+            <button type="button" class="view-switcher-btn" data-view-mode="list">
+                <i class="bi bi-list-ul me-1"></i>Liste
+            </button>
+        </div>
+    </div>
+
+    @if (!Model.Projects.Any())
+    {
+        <div class="editorial-card text-center py-5">
+            <p class="text-muted-custom mb-0">Bu kategoride henüz proje bulunamadı.</p>
+        </div>
+    }
+    else
+    {
+        <div id="projectsGalleryView" class="stacked-grid">
+            @foreach (var project in Model.Projects)
+            {
+                <partial name="_ProjectCard" model="project" />
+            }
+        </div>
+
+        <div id="projectsListView" class="editorial-index d-none">
+            @for (var i = 0; i < Model.Projects.Count; i++)
+            {
+                var p = Model.Projects[i];
+                <a class="editorial-row" asp-controller="Home" asp-action="ProjectDetail" asp-route-id="@p.Id">
+                    <span class="mono-meta">@((i + 1).ToString("00"))</span>
+                    <span class="editorial-row-title">@p.Title</span>
+                    <span class="editorial-row-hide-sm"><span class="pill-badge">@p.CategoryName</span></span>
+                    <span class="mono-meta d-inline-flex align-items-center gap-2">
+                        <span>@p.CreatedDate.ToString("yyyy")</span>
+                        <i class="bi bi-arrow-up-right"></i>
+                    </span>
+                </a>
+            }
+        </div>
+    }
+</section>

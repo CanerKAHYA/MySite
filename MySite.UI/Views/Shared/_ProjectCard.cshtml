@@ -1,0 +1,49 @@
+@model ProjectListDto
+@{
+    var shortTag = Model.Title.Length >= 2 ? Model.Title[..2] : Model.Title;
+}
+<article class="stacked-card-wrap h-100">
+    <div class="stacked-card-back" aria-hidden="true"></div>
+    <div class="stacked-card-front">
+        <a class="stacked-card-media d-block" asp-controller="Home" asp-action="ProjectDetail" asp-route-id="@Model.Id">
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Title" loading="lazy" />
+            }
+            else
+            {
+                <div class="stacked-card-poster">@shortTag</div>
+            }
+        </a>
+        <div class="stacked-card-body">
+            <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="pill-badge">@Model.CategoryName</span>
+                <span class="mono-meta">@Model.CreatedDate.ToString("MMM yyyy")</span>
+            </div>
+            <h3 class="stacked-card-title mt-1">
+                <a asp-controller="Home" asp-action="ProjectDetail" asp-route-id="@Model.Id">@Model.Title</a>
+            </h3>
+            <p class="stacked-card-desc">
+                @(Model.Description.Length > 115 ? Model.Description[..115] + "…" : Model.Description)
+            </p>
+            <div class="d-flex align-items-center gap-2 pt-2">
+                <a class="pill-btn pill-btn-sm pill-btn-primary" asp-controller="Home" asp-action="ProjectDetail" asp-route-id="@Model.Id">
+                    <span>İncele</span>
+                    <i class="bi bi-arrow-up-right"></i>
+                </a>
+                @if (!string.IsNullOrWhiteSpace(Model.GithubUrl))
+                {
+                    <a class="pill-btn pill-btn-sm" href="@Model.GithubUrl" target="_blank" rel="noopener" title="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.LiveUrl))
+                {
+                    <a class="pill-btn pill-btn-sm" href="@Model.LiveUrl" target="_blank" rel="noopener" title="Canlı Demo">
+                        <i class="bi bi-box-arrow-up-right"></i>
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</article>

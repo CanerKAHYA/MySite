@@ -1,0 +1,24 @@
+@model MessageListDto
+@{
+    ViewData["Title"] = "Mesaj Detayı";
+}
+@section Actions {
+    <a class="btn btn-light" asp-action="Index"><i class="bi bi-arrow-left"></i> Mesajlar</a>
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white">
+        <h2 class="h5 mb-1">@Model.Subject</h2>
+        <div class="text-muted small">
+            <strong>@Model.Name</strong> &lt;<a href="mailto:@Model.Email?subject=Re: @Model.Subject">@Model.Email</a>&gt;
+            &middot; @Model.CreatedDate.ToString("dd.MM.yyyy HH:mm")
+        </div>
+    </div>
+    <div class="card-body">
+        <p style="white-space:pre-line" class="mb-0">@Model.Content</p>
+    </div>
+    <div class="card-footer bg-white d-flex gap-2">
+        <a class="btn btn-primary btn-sm" href="mailto:@Model.Email?subject=Re: @Model.Subject"><i class="bi bi-reply"></i> Yanıtla</a>
+        <partial name="_DeleteButton" model="Model.Id" />
+    </div>
+</div>

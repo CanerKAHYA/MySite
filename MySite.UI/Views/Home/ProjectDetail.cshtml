@@ -1,0 +1,76 @@
+@model ProjectListDto
+@{
+    ViewData["Title"] = Model.Title;
+    var shortTag = Model.Title.Length >= 2 ? Model.Title[..2] : Model.Title;
+}
+
+<section class="editorial-page-head pb-4">
+    <div class="mb-3">
+        <a class="pill-btn pill-btn-sm" asp-action="Projects">
+            <i class="bi bi-arrow-left"></i>
+            <span>Tüm Projelere Dön</span>
+        </a>
+    </div>
+    <span class="pill-badge mb-2">@Model.CategoryName</span>
+    <h1>@Model.Title</h1>
+    <div class="mono-meta mt-2">EKLENME TARİHİ · @Model.CreatedDate.ToString("dd MMMM yyyy")</div>
+</section>
+
+<section class="gallery-section pt-2">
+    <div class="row g-5 align-items-start">
+        <div class="col-lg-8">
+            <div class="editorial-card p-2 mb-4 overflow-hidden">
+                @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="@Model.Title" class="w-100" style="border-radius: 0.9rem; max-height: 540px; object-fit: cover;" />
+                }
+                else
+                {
+                    <div class="stacked-card-poster" style="height: 360px; border-radius: 0.9rem; background: linear-gradient(135deg, var(--card-tint-1), var(--card-tint-2)); font-size: 7rem;">
+                        @shortTag
+                    </div>
+                }
+            </div>
+
+            <div class="editorial-card">
+                <span class="micro-label d-block mb-3">PROJE HAKKINDA</span>
+                <p class="fs-5 mb-0" style="white-space:pre-line; line-height: 1.7; color: var(--ink);">@Model.Description</p>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="editorial-card position-sticky" style="top: 6rem;">
+                <span class="micro-label d-block mb-3">DETAYLAR</span>
+                <div class="d-flex justify-content-between py-2" style="border-bottom: 1px solid var(--border);">
+                    <span class="text-muted-custom small">Kategori</span>
+                    <span class="fw-semibold">@Model.CategoryName</span>
+                </div>
+                <div class="d-flex justify-content-between py-2 mb-4" style="border-bottom: 1px solid var(--border);">
+                    <span class="text-muted-custom small">Tarih</span>
+                    <span class="mono-meta">@Model.CreatedDate.ToString("dd.MM.yyyy")</span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    @if (!string.IsNullOrWhiteSpace(Model.LiveUrl))
+                    {
+                        <a class="pill-btn pill-btn-primary w-100" href="@Model.LiveUrl" target="_blank" rel="noopener">
+                            <i class="bi bi-box-arrow-up-right"></i>
+                            <span>Canlı Demo</span>
+                        </a>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.GithubUrl))
+                    {
+                        <a class="pill-btn w-100" href="@Model.GithubUrl" target="_blank" rel="noopener">
+                            <i class="bi bi-github"></i>
+                            <span>Kaynak Kod</span>
+                        </a>
+                    }
+                    <a class="pill-btn w-100" asp-action="Contact">
+                        <i class="bi bi-chat-dots"></i>
+                        <span>Bu Proje Hakkında Sor</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

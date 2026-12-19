@@ -1,0 +1,33 @@
+@model ExperienceCreateDto
+<div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Company" class="form-label">Kurum / Okul *</label>
+        <input asp-for="Company" class="form-control" />
+        <span asp-validation-for="Company" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Position" class="form-label">Pozisyon / Bölüm *</label>
+        <input asp-for="Position" class="form-control" />
+        <span asp-validation-for="Position" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="StartDate" class="form-label">Başlangıç Tarihi *</label>
+        <input asp-for="StartDate" type="date" class="form-control" />
+        <span asp-validation-for="StartDate" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="EndDate" class="form-label">Bitiş Tarihi <small class="text-muted">(devam ediyorsa boş bırakın)</small></label>
+        <input asp-for="EndDate" type="date" class="form-control" />
+        <span asp-validation-for="EndDate" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Description" class="form-label">Açıklama</label>
+        <textarea asp-for="Description" rows="4" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger small"></span>
+    </div>
+</div>
+<div class="mt-4">
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Kaydet</button>
+    <a class="btn btn-light" asp-action="Index">İptal</a>
+</div>

@@ -1,0 +1,71 @@
+@model LoginDto
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr" data-theme="plum">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giriş — Yönetim Paneli</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" asp-append-version="true" />
+    <link rel="alternate icon" href="~/favicon.ico" />
+    <script>
+        try {
+            var t = localStorage.getItem("mysite-theme");
+            if (t === "plum" || t === "obsidian" || t === "espresso" || t === "midnight") document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <div class="login-page">
+        <div class="login-card">
+            <div class="text-center mb-4">
+                <div class="admin-brand-dot mx-auto mb-3" style="width: 3.4rem; height: 3.4rem; font-size: 1.5rem;">MS</div>
+                <span class="micro-label d-block mb-1">MYSITE STUDIO</span>
+                <h1 class="display-type mb-1" style="font-size: 2.8rem;">YÖNETİM PANELİ</h1>
+                <p class="text-muted-custom small mb-0">Devam etmek için yönetici hesabınızla giriş yapın</p>
+            </div>
+
+            <form asp-area="Admin" asp-controller="Auth" asp-action="Login" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+                <input type="hidden" asp-for="ReturnUrl" />
+
+                <div class="mb-3">
+                    <label asp-for="UserName" class="form-label">Kullanıcı Adı</label>
+                    <input asp-for="UserName" class="form-control" autofocus autocomplete="username" placeholder="admin" />
+                    <span asp-validation-for="UserName" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label">Şifre</label>
+                    <input asp-for="Password" type="password" class="form-control" autocomplete="current-password" placeholder="••••••••" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="pill-btn pill-btn-primary w-100">
+                    <span>Giriş Yap</span>
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="text-center mt-4 pt-3" style="border-top: 1px solid var(--border);">
+                <a class="micro-label" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-arrow-left me-1"></i>Siteye Dön
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <partial name="~/Views/Shared/_ThemeFab.cshtml" />
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Hata";
+    var code = ViewBag.StatusCode as int?;
+}
+
+<div class="container py-5 text-center">
+    @if (code == 404)
+    {
+        <h1 class="display-1 fw-bold text-primary">404</h1>
+        <p class="lead">Aradığınız sayfa bulunamadı.</p>
+    }
+    else
+    {
+        <h1 class="display-5 fw-bold text-danger">Bir hata oluştu</h1>
+        <p class="lead">İsteğiniz işlenirken beklenmeyen bir hata oluştu.</p>
+        @if (Model?.ShowRequestId == true)
+        {
+            <p class="text-muted small">İstek No: <code>@Model.RequestId</code></p>
+        }
+    }
+    <a class="btn btn-primary mt-3" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfaya Dön</a>
+</div>

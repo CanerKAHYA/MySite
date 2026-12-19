@@ -1,0 +1,11 @@
+@model ProjectCreateDto
+@{
+    ViewData["Title"] = "Yeni Proje";
+}
+<div class="card shadow-sm border-0">
+    <div class="card-body p-4">
+        <form asp-action="Create" method="post" novalidate>
+            <partial name="_Form" model="Model" />
+        </form>
+    </div>
+</div>
