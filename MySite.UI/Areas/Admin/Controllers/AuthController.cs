@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using MySite.Core.Abstract;
 using MySite.DTO.Concrete.Auth;
 using MySite.UI.Abstract;
@@ -31,6 +32,7 @@ namespace MySite.UI.Areas.Admin.Controllers
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
+        [EnableRateLimiting("login")]
         public async Task<IActionResult> Login(LoginDto dto)
         {
             var result = _authService.Login(dto);
